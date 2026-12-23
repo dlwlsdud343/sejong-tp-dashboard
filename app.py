@@ -4,6 +4,7 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 import shap
 import matplotlib.pyplot as plt
+import koreanize_matplotlib
 
 st.set_page_config(page_title="세종TP 선제적 기업 지원 분석 프로그램", layout="wide")
 
@@ -202,7 +203,7 @@ with tab1:
                 values=risk_shap[idx],
                 base_values=float(base_val),
                 data=X.iloc[idx],
-                feature_names=selected_features
+                feature_names=[ALL_CANDIDATE_FEATURES[c] for c in selected_features]
             )
             shap.plots.waterfall(exp, show=False)
             st.pyplot(fig)
